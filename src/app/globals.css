@@ -1,10 +1,79 @@
 @import "tailwindcss";
 
+/* ---------------- RESET ---------------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  overflow-x: hidden;
+}
+
+/* ---------------- FONTS ---------------- */
+/* Move fonts to: /public/fonts */
+@font-face {
+  font-family: "Autofiix Heading";
+  src: url("/fonts/AutofiixHeading.woff2") format("woff2"),
+       url("/fonts/AutofiixHeading.woff") format("woff");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ---------------- CUSTOM CLASSES ---------------- */
+
+.heading-autofiix {
+  font-family: "Autofiix Heading", sans-serif;
+  letter-spacing: 2px;
+  font-weight: 600;
+}
+
+.heading {
+  font-family: "Autofiix Heading", sans-serif;
+  font-weight: 400;
+  font-size: clamp(35px, 5vw, 52px);
+  line-height: clamp(40px, 5.5vw, 54px);
+
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+
+  margin: 0;
+  padding: 0;
+}
+
+.testimonial {
+  font-family: "Autofiix Heading", sans-serif;
+  font-weight: 400;
+  font-size: 32px;
+  line-height: 38px;
+
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+
+  margin: 0;
+  padding: 0;
+}
+
+.text-stroke-white {
+  color: transparent;
+  -webkit-text-stroke: 2px white;
+}
+
+.red {
+  color: #ec462f;
+}
+
+/* ---------------- THEME ---------------- */
+
 :root {
   --background: #ffffff;
   --foreground: #171717;
 }
 
+/* Tailwind v4 inline theme */
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -12,12 +81,15 @@
   --font-mono: var(--font-geist-mono);
 }
 
+/* Dark mode */
 @media (prefers-color-scheme: dark) {
   :root {
     --background: #0a0a0a;
     --foreground: #ededed;
   }
 }
+
+/* ---------------- BODY ---------------- */
 
 body {
   background: var(--background);
